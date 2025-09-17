@@ -13,8 +13,17 @@ local Locked = true
 local LockPassword = "delta123"
 local LockInput = nil
 
-local ESPEnabled = false
-local AutoAimEnabled = false
+local AimBotEnabled = false
+local AutoTriggerEnabled = false
+local MagicBulletEnabled = false
+local ESPBoxEnabled = false
+local ESPSkeletonEnabled = false
+local ESP360Enabled = false
+local ESPWarningEnabled = false
+local ESPNameEnabled = false
+local UnlimitedBulletsEnabled = false
+local NoRecoilEnabled = false
+local RapidFireEnabled = false
 local SpeedEnabled = false
 local JumpEnabled = false
 local HealthEnabled = false
@@ -41,9 +50,6 @@ Camera.FieldOfView = FOVValue
 local Minimized = false
 
 local ScreenGui = Instance.new("ScreenGui")
-local LoadingFrame = Instance.new("Frame")
-local LoadingBar = Instance.new("Frame")
-local LoadingText = Instance.new("TextLabel")
 local MainFrame = Instance.new("Frame")
 local UICornerMain = Instance.new("UICorner")
 local UIGradientMain = Instance.new("UIGradient")
@@ -60,10 +66,39 @@ local UICornerLock = Instance.new("UICorner")
 local ContentFrame = Instance.new("Frame")
 local UICornerContent = Instance.new("UICorner")
 
-local ESPToggle = Instance.new("TextButton")
-local UICornerESP = Instance.new("UICorner")
-local AimToggle = Instance.new("TextButton")
-local UICornerAim = Instance.new("UICorner")
+local AimCategory = Instance.new("Frame")
+local AimLabel = Instance.new("TextLabel")
+local AimBotToggle = Instance.new("TextButton")
+local UICornerAimBot = Instance.new("UICorner")
+local AutoTriggerToggle = Instance.new("TextButton")
+local UICornerAutoTrigger = Instance.new("UICorner")
+local MagicBulletToggle = Instance.new("TextButton")
+local UICornerMagicBullet = Instance.new("UICorner")
+
+local ESPCategory = Instance.new("Frame")
+local ESPLabel = Instance.new("TextLabel")
+local ESPBoxToggle = Instance.new("TextButton")
+local UICornerESPBox = Instance.new("UICorner")
+local ESPSkeletonToggle = Instance.new("TextButton")
+local UICornerESPSkeleton = Instance.new("UICorner")
+local ESP360Toggle = Instance.new("TextButton")
+local UICornerESP360 = Instance.new("UICorner")
+local ESPWarningToggle = Instance.new("TextButton")
+local UICornerESPWarning = Instance.new("UICorner")
+local ESPNameToggle = Instance.new("TextButton")
+local UICornerESPName = Instance.new("UICorner")
+
+local MiscCategory = Instance.new("Frame")
+local MiscLabel = Instance.new("TextLabel")
+local UnlimitedBulletsToggle = Instance.new("TextButton")
+local UICornerUnlimitedBullets = Instance.new("UICorner")
+local NoRecoilToggle = Instance.new("TextButton")
+local UICornerNoRecoil = Instance.new("UICorner")
+local RapidFireToggle = Instance.new("TextButton")
+local UICornerRapidFire = Instance.new("UICorner")
+
+local OtherCategory = Instance.new("Frame")
+local OtherLabel = Instance.new("TextLabel")
 local SpeedToggle = Instance.new("TextButton")
 local UICornerSpeed = Instance.new("UICorner")
 local JumpToggle = Instance.new("TextButton")
@@ -87,6 +122,8 @@ local UICornerSlider = Instance.new("UICorner")
 local FOVSliderButton = Instance.new("TextButton")
 local UICornerSliderBtn = Instance.new("UICorner")
 
+local UtilityCategory = Instance.new("Frame")
+local UtilityLabel = Instance.new("TextLabel")
 local UnlockGPButton = Instance.new("TextButton")
 local UICornerGP = Instance.new("UICorner")
 local UIGradientGP = Instance.new("UIGradient")
@@ -101,37 +138,12 @@ ScreenGui.Name = "DeltaCheatGUI"
 ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
 ScreenGui.ResetOnSpawn = false
 
-LoadingFrame.Name = "LoadingFrame"
-LoadingFrame.Parent = ScreenGui
-LoadingFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-LoadingFrame.BackgroundTransparency = 0.3
-LoadingFrame.Size = UDim2.new(1, 0, 1, 0)
-LoadingFrame.Position = UDim2.new(0, 0, 0, 0)
-
-LoadingBar.Name = "LoadingBar"
-LoadingBar.Parent = LoadingFrame
-LoadingBar.BackgroundColor3 = Color3.fromRGB(50, 150, 50)
-LoadingBar.BorderSizePixel = 0
-LoadingBar.Position = UDim2.new(0.4, 0, 0.45, 0)
-LoadingBar.Size = UDim2.new(0, 0, 0.05, 0)
-
-LoadingText.Name = "LoadingText"
-LoadingText.Parent = LoadingFrame
-LoadingText.BackgroundTransparency = 1
-LoadingText.Position = UDim2.new(0.4, 0, 0.4, 0)
-LoadingText.Size = UDim2.new(0.2, 0, 0.05, 0)
-LoadingText.Font = Enum.Font.GothamBold
-LoadingText.Text = "Loading Delta Cheat..."
-LoadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
-LoadingText.TextSize = 20
-LoadingText.TextXAlignment = Enum.TextXAlignment.Center
-
 MainFrame.Name = "MainFrame"
 MainFrame.Parent = ScreenGui
 MainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
 MainFrame.BorderSizePixel = 0
-MainFrame.Position = UDim2.new(0.5, -160, 0.5, -200)
-MainFrame.Size = UDim2.new(0, 320, 0, 400)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -250)
+MainFrame.Size = UDim2.new(0, 320, 0, 500)
 MainFrame.Active = true
 MainFrame.Draggable = true
 MainFrame.Visible = false
@@ -168,7 +180,7 @@ TitleLabel.BackgroundTransparency = 1
 TitleLabel.Position = UDim2.new(0, 15, 0, 0)
 TitleLabel.Size = UDim2.new(1, -120, 1, 0)
 TitleLabel.Font = Enum.Font.GothamBold
-TitleLabel.Text = "Delta Cheat Menu v2.1"
+TitleLabel.Text = "Delta Cheat Menu v2.2"
 TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 TitleLabel.TextSize = 16
 TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -224,24 +236,39 @@ ContentFrame.Size = UDim2.new(1, 0, 1, -35)
 UICornerContent.CornerRadius = UDim.new(0, 8)
 UICornerContent.Parent = ContentFrame
 
-local TogglePositions = {
-    {UDim2.new(0.05, 0, 0.02, 0), UDim2.new(0.55, 0, 0.02, 0)},
-    {UDim2.new(0.05, 0, 0.12, 0), UDim2.new(0.55, 0, 0.12, 0)},
-    {UDim2.new(0.05, 0, 0.22, 0), UDim2.new(0.55, 0, 0.22, 0)},
-    {UDim2.new(0.05, 0, 0.32, 0), UDim2.new(0.55, 0, 0.32, 0)},
-    {UDim2.new(0.05, 0, 0.42, 0), UDim2.new(0.55, 0, 0.42, 0)}
-}
+local function CreateCategory(name, posY, height)
+    local frame = Instance.new("Frame")
+    frame.Name = name .. "Category"
+    frame.Parent = ContentFrame
+    frame.BackgroundTransparency = 1
+    frame.Position = UDim2.new(0, 0, posY, 0)
+    frame.Size = UDim2.new(1, 0, height, 0)
+    
+    local label = Instance.new("TextLabel")
+    label.Name = name .. "Label"
+    label.Parent = frame
+    label.BackgroundTransparency = 1
+    label.Position = UDim2.new(0.05, 0, 0, 0)
+    label.Size = UDim2.new(0.9, 0, 0.2, 0)
+    label.Font = Enum.Font.GothamBold
+    label.Text = name
+    label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label.TextSize = 14
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    
+    return frame
+end
 
-local function CreateToggle(name, pos1, pos2, initialText, callback)
+local function CreateToggle(name, parent, posY, text, callback)
     local toggle = Instance.new("TextButton")
     toggle.Name = name
-    toggle.Parent = ContentFrame
+    toggle.Parent = parent
     toggle.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
     toggle.BorderSizePixel = 0
-    toggle.Position = pos1
-    toggle.Size = UDim2.new(0.45, 0, 0.08, 0)
+    toggle.Position = UDim2.new(0.05, 0, posY, 0)
+    toggle.Size = UDim2.new(0.9, 0, 0.15, 0)
     toggle.Font = Enum.Font.Gotham
-    toggle.Text = initialText .. ": OFF"
+    toggle.Text = text .. ": OFF"
     toggle.TextColor3 = Color3.fromRGB(255, 255, 255)
     toggle.TextSize = 12
     
@@ -262,17 +289,74 @@ local function CreateToggle(name, pos1, pos2, initialText, callback)
     return toggle
 end
 
-ESPToggle = CreateToggle("ESPToggle", TogglePositions[1][1], TogglePositions[1][2], "ESP", function()
+AimCategory = CreateCategory("Aim", 0, 0.25)
+AimBotToggle = CreateToggle("AimBotToggle", AimCategory, 0.25, "AimBot", function()
     if IsLocked() then return end
-    ToggleESP()
+    AimBotEnabled = not AimBotEnabled
+    UpdateToggle(AimBotToggle, "AimBot", AimBotEnabled)
+end)
+AutoTriggerToggle = CreateToggle("AutoTriggerToggle", AimCategory, 0.45, "Auto Trigger", function()
+    if IsLocked() then return end
+    AutoTriggerEnabled = not AutoTriggerEnabled
+    UpdateToggle(AutoTriggerToggle, "Auto Trigger", AutoTriggerEnabled)
+end)
+MagicBulletToggle = CreateToggle("MagicBulletToggle", AimCategory, 0.65, "Magic Bullet", function()
+    if IsLocked() then return end
+    MagicBulletEnabled = not MagicBulletEnabled
+    UpdateToggle(MagicBulletToggle, "Magic Bullet", MagicBulletEnabled)
 end)
 
-AimToggle = CreateToggle("AimToggle", TogglePositions[1][2], TogglePositions[1][2], "Auto Aim", function()
+ESPCategory = CreateCategory("ESP", 0.25, 0.35)
+ESPBoxToggle = CreateToggle("ESPBoxToggle", ESPCategory, 0.2, "ESP Box", function()
     if IsLocked() then return end
-    ToggleAim()
+    ESPBoxEnabled = not ESPBoxEnabled
+    UpdateToggle(ESPBoxToggle, "ESP Box", ESPBoxEnabled)
+    UpdateESP()
+end)
+ESPSkeletonToggle = CreateToggle("ESPSkeletonToggle", ESPCategory, 0.35, "ESP Skeleton", function()
+    if IsLocked() then return end
+    ESPSkeletonEnabled = not ESPSkeletonEnabled
+    UpdateToggle(ESPSkeletonToggle, "ESP Skeleton", ESPSkeletonEnabled)
+    UpdateESP()
+end)
+ESP360Toggle = CreateToggle("ESP360Toggle", ESPCategory, 0.5, "ESP 360°", function()
+    if IsLocked() then return end
+    ESP360Enabled = not ESP360Enabled
+    UpdateToggle(ESP360Toggle, "ESP 360°", ESP360Enabled)
+    UpdateESP()
+end)
+ESPWarningToggle = CreateToggle("ESPWarningToggle", ESPCategory, 0.65, "ESP Warning", function()
+    if IsLocked() then return end
+    ESPWarningEnabled = not ESPWarningEnabled
+    UpdateToggle(ESPWarningToggle, "ESP Warning", ESPWarningEnabled)
+    UpdateESP()
+end)
+ESPNameToggle = CreateToggle("ESPNameToggle", ESPCategory, 0.8, "ESP Name", function()
+    if IsLocked() then return end
+    ESPNameEnabled = not ESPNameEnabled
+    UpdateToggle(ESPNameToggle, "ESP Name", ESPNameEnabled)
+    UpdateESP()
 end)
 
-SpeedToggle = CreateToggle("SpeedToggle", TogglePositions[2][1], TogglePositions[2][2], "Speed Hack", function()
+MiscCategory = CreateCategory("Misc", 0.6, 0.25)
+UnlimitedBulletsToggle = CreateToggle("UnlimitedBulletsToggle", MiscCategory, 0.25, "Unlimited Bullets", function()
+    if IsLocked() then return end
+    UnlimitedBulletsEnabled = not UnlimitedBulletsEnabled
+    UpdateToggle(UnlimitedBulletsToggle, "Unlimited Bullets", UnlimitedBulletsEnabled)
+end)
+NoRecoilToggle = CreateToggle("NoRecoilToggle", MiscCategory, 0.45, "No Recoil", function()
+    if IsLocked() then return end
+    NoRecoilEnabled = not NoRecoilEnabled
+    UpdateToggle(NoRecoilToggle, "No Recoil", NoRecoilEnabled)
+end)
+RapidFireToggle = CreateToggle("RapidFireToggle", MiscCategory, 0.65, "Rapid Fire", function()
+    if IsLocked() then return end
+    RapidFireEnabled = not RapidFireEnabled
+    UpdateToggle(RapidFireToggle, "Rapid Fire", RapidFireEnabled)
+end)
+
+OtherCategory = CreateCategory("Other", 0.85, 0.35)
+SpeedToggle = CreateToggle("SpeedToggle", OtherCategory, 0.2, "Speed Hack", function()
     if IsLocked() then return end
     SpeedEnabled = not SpeedEnabled
     UpdateToggle(SpeedToggle, "Speed Hack", SpeedEnabled)
@@ -291,8 +375,7 @@ SpeedToggle = CreateToggle("SpeedToggle", TogglePositions[2][1], TogglePositions
         end
     end
 end)
-
-JumpToggle = CreateToggle("JumpToggle", TogglePositions[2][2], TogglePositions[2][2], "Jump Power", function()
+JumpToggle = CreateToggle("JumpToggle", OtherCategory, 0.35, "Jump Power", function()
     if IsLocked() then return end
     JumpEnabled = not JumpEnabled
     UpdateToggle(JumpToggle, "Jump Power", JumpEnabled)
@@ -311,8 +394,7 @@ JumpToggle = CreateToggle("JumpToggle", TogglePositions[2][2], TogglePositions[2
         end
     end
 end)
-
-HealthToggle = CreateToggle("HealthToggle", TogglePositions[3][1], TogglePositions[3][2], "Infinite Health", function()
+HealthToggle = CreateToggle("HealthToggle", OtherCategory, 0.5, "Infinite Health", function()
     if IsLocked() then return end
     HealthEnabled = not HealthEnabled
     UpdateToggle(HealthToggle, "Infinite Health", HealthEnabled)
@@ -331,8 +413,7 @@ HealthToggle = CreateToggle("HealthToggle", TogglePositions[3][1], TogglePositio
         end
     end
 end)
-
-FlyToggle = CreateToggle("FlyToggle", TogglePositions[3][2], TogglePositions[3][2], "Fly", function()
+FlyToggle = CreateToggle("FlyToggle", OtherCategory, 0.65, "Fly", function()
     if IsLocked() then return end
     FlyEnabled = not FlyEnabled
     UpdateToggle(FlyToggle, "Fly", FlyEnabled)
@@ -366,8 +447,7 @@ FlyToggle = CreateToggle("FlyToggle", TogglePositions[3][2], TogglePositions[3][
         end
     end
 end)
-
-NoclipToggle = CreateToggle("NoclipToggle", TogglePositions[4][1], TogglePositions[4][2], "Noclip", function()
+NoclipToggle = CreateToggle("NoclipToggle", OtherCategory, 0.8, "Noclip", function()
     if IsLocked() then return end
     NoclipEnabled = not NoclipEnabled
     UpdateToggle(NoclipToggle, "Noclip", NoclipEnabled)
@@ -392,8 +472,7 @@ NoclipToggle = CreateToggle("NoclipToggle", TogglePositions[4][1], TogglePositio
         end
     end
 end)
-
-TeleportToggle = CreateToggle("TeleportToggle", TogglePositions[4][2], TogglePositions[4][2], "Teleport", function()
+TeleportToggle = CreateToggle("TeleportToggle", OtherCategory, 0.95, "Teleport", function()
     if IsLocked() then return end
     TeleportEnabled = not TeleportEnabled
     UpdateToggle(TeleportToggle, "Teleport", TeleportEnabled)
@@ -404,8 +483,7 @@ TeleportToggle = CreateToggle("TeleportToggle", TogglePositions[4][2], TogglePos
         end
     end
 end)
-
-GodModeToggle = CreateToggle("GodModeToggle", TogglePositions[5][1], TogglePositions[5][2], "God Mode", function()
+GodModeToggle = CreateToggle("GodModeToggle", OtherCategory, 1.1, "God Mode", function()
     if IsLocked() then return end
     GodModeEnabled = not GodModeEnabled
     UpdateToggle(GodModeToggle, "God Mode", GodModeEnabled)
@@ -421,8 +499,7 @@ GodModeToggle = CreateToggle("GodModeToggle", TogglePositions[5][1], TogglePosit
         end
     end
 end)
-
-AntiBanToggle = CreateToggle("AntiBanToggle", TogglePositions[5][2], TogglePositions[5][2], "Anti-Ban", function()
+AntiBanToggle = CreateToggle("AntiBanToggle", OtherCategory, 1.25, "Anti-Ban", function()
     if IsLocked() then return end
     AntiBanEnabled = not AntiBanEnabled
     UpdateToggle(AntiBanToggle, "Anti-Ban", AntiBanEnabled)
@@ -445,7 +522,7 @@ end)
 FOVLabel.Name = "FOVLabel"
 FOVLabel.Parent = ContentFrame
 FOVLabel.BackgroundTransparency = 1
-FOVLabel.Position = UDim2.new(0.05, 0, 0.52, 0)
+FOVLabel.Position = UDim2.new(0.05, 0, 1.4, 0)
 FOVLabel.Size = UDim2.new(0.9, 0, 0.05, 0)
 FOVLabel.Font = Enum.Font.Gotham
 FOVLabel.Text = "FOV: " .. FOVValue
@@ -453,12 +530,11 @@ FOVLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 FOVLabel.TextSize = 14
 FOVLabel.TextXAlignment = Enum.TextXAlignment.Left
 
-
 FOVSlider.Name = "FOVSlider"
 FOVSlider.Parent = ContentFrame
 FOVSlider.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
 FOVSlider.BorderSizePixel = 0
-FOVSlider.Position = UDim2.new(0.05, 0, 0.58, 0)
+FOVSlider.Position = UDim2.new(0.05, 0, 1.45, 0)
 FOVSlider.Size = UDim2.new(0.9, 0, 0, 20)
 
 UICornerSlider.CornerRadius = UDim.new(0, 10)
@@ -474,37 +550,8 @@ FOVSliderButton.Size = UDim2.new(0, 20, 1, 20)
 UICornerSliderBtn.CornerRadius = UDim.new(0, 10)
 UICornerSliderBtn.Parent = FOVSliderButton
 
-local function CreateUtilityButton(name, pos, text, callback)
-    local btn = Instance.new("TextButton")
-    btn.Name = name
-    btn.Parent = ContentFrame
-    btn.BackgroundColor3 = Color3.fromRGB(50, 150, 50)
-    btn.BorderSizePixel = 0
-    btn.Position = pos
-    btn.Size = UDim2.new(0.45, 0, 0.08, 0)
-    btn.Font = Enum.Font.Gotham
-    btn.Text = text
-    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    btn.TextSize = 12
-    
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 4)
-    corner.Parent = btn
-    
-    local gradient = Instance.new("UIGradient")
-    gradient.Color = ColorSequence.new{
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(60, 160, 60)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(40, 130, 40))
-    }
-    gradient.Rotation = 45
-    gradient.Parent = btn
-    
-    btn.MouseButton1Click:Connect(callback)
-    
-    return btn
-end
-
-UnlockGPButton = CreateUtilityButton("UnlockGPButton", UDim2.new(0.05, 0, 0.68, 0), "Unlock Gamepass", function()
+UtilityCategory = CreateCategory("Utility", 1.55, 0.25)
+UnlockGPButton = CreateToggle("UnlockGPButton", UtilityCategory, 0.25, "Unlock Gamepass", function()
     if IsLocked() then return end
     local gpId = 123456
     local leaderstats = LocalPlayer:FindFirstChild("leaderstats")
@@ -513,8 +560,7 @@ UnlockGPButton = CreateUtilityButton("UnlockGPButton", UDim2.new(0.05, 0, 0.68, 
         if gamepass then gamepass.Value = true end
     end
 end)
-
-MoneyBypassButton = CreateUtilityButton("MoneyBypassButton", UDim2.new(0.55, 0, 0.68, 0), "Bypass Money", function()
+MoneyBypassButton = CreateToggle("MoneyBypassButton", UtilityCategory, 0.45, "Bypass Money", function()
     if IsLocked() then return end
     local leaderstats = LocalPlayer:FindFirstChild("leaderstats")
     if leaderstats then
@@ -522,8 +568,7 @@ MoneyBypassButton = CreateUtilityButton("MoneyBypassButton", UDim2.new(0.55, 0, 
         if money then money.Value = 999999999 end
     end
 end)
-
-LoadConfigButton = CreateUtilityButton("LoadConfigButton", UDim2.new(0.05, 0, 0.78, 0), "Load from GitHub", function()
+LoadConfigButton = CreateToggle("LoadConfigButton", UtilityCategory, 0.65, "Load from GitHub", function()
     if IsLocked() then return end
     local githubUrl = "https://raw.githubusercontent.com/username/repo/main/config.lua"
     local success, response = pcall(function()
@@ -577,7 +622,6 @@ local function CreateESP(player)
     
     local Skeleton = {}
     local parts = {"Head", "UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot"}
-    
     for _, partName in pairs(parts) do
         local part = character:FindFirstChild(partName)
         if part then
@@ -594,8 +638,42 @@ local function CreateESP(player)
         end
     end
     
+    local NameTag = Instance.new("BillboardGui")
+    NameTag.Name = "ESPName"
+    NameTag.Parent = character
+    NameTag.Adornee = humanoidRootPart
+    NameTag.Size = UDim2.new(0, 100, 0, 30)
+    NameTag.StudsOffset = Vector3.new(0, 3, 0)
+    NameTag.AlwaysOnTop = true
+    local NameLabel = Instance.new("TextLabel")
+    NameLabel.Parent = NameTag
+    NameLabel.BackgroundTransparency = 1
+    NameLabel.Size = UDim2.new(1, 0, 1, 0)
+    NameLabel.Font = Enum.Font.Gotham
+    NameLabel.Text = player.Name
+    NameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    NameLabel.TextSize = 14
+    NameLabel.Visible = false
+    
+    local WarningTag = Instance.new("BillboardGui")
+    WarningTag.Name = "ESPWarning"
+    WarningTag.Parent = character
+    WarningTag.Adornee = humanoidRootPart
+    WarningTag.Size = UDim2.new(0, 100, 0, 30)
+    WarningTag.StudsOffset = Vector3.new(0, 4, 0)
+    WarningTag.AlwaysOnTop = true
+    local WarningLabel = Instance.new("TextLabel")
+    WarningLabel.Parent = WarningTag
+    WarningLabel.BackgroundTransparency = 1
+    WarningLabel.Size = UDim2.new(1, 0, 1, 0)
+    WarningLabel.Font = Enum.Font.Gotham
+    WarningLabel.Text = "WARNING"
+    WarningLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+    WarningLabel.TextSize = 14
+    WarningLabel.Visible = false
+    
     local function UpdateSkeleton()
-        if not ESPEnabled then return end
+        if not ESPSkeletonEnabled and not ESP360Enabled then return end
         for _, partName in pairs(parts) do
             local part = character:FindFirstChild(partName)
             if part and Skeleton[partName] then
@@ -610,24 +688,31 @@ local function CreateESP(player)
         end
     end
     
-    ESPObjects[player] = {Box = Box, Highlight = Highlight, Skeleton = Skeleton, Update = UpdateSkeleton}
+    ESPObjects[player] = {
+        Box = Box,
+        Highlight = Highlight,
+        Skeleton = Skeleton,
+        NameTag = NameTag,
+        WarningTag = WarningTag,
+        Update = UpdateSkeleton
+    }
     
     local conn = RunService.Heartbeat:Connect(UpdateSkeleton)
     ESPObjects[player].Connection = conn
 end
 
-local function ToggleESP()
-    ESPEnabled = not ESPEnabled
+local function UpdateESP()
     for player, esp in pairs(ESPObjects) do
         if player.Character then
-            esp.Box.Visible = ESPEnabled
-            esp.Highlight.Visible = ESPEnabled
+            esp.Box.Visible = ESPBoxEnabled
+            esp.Highlight.Visible = ESPBoxEnabled
             for _, line in pairs(esp.Skeleton) do
-                line.Visible = ESPEnabled
+                line.Visible = ESPSkeletonEnabled or ESP360Enabled
             end
+            esp.NameTag.Visible = ESPNameEnabled
+            esp.WarningTag.Visible = ESPWarningEnabled
         end
     end
-    UpdateToggle(ESPToggle, "ESP", ESPEnabled)
 end
 
 local function GetClosestPlayer()
@@ -649,17 +734,18 @@ local function GetClosestPlayer()
 end
 
 local function UpdateAutoAim()
-    if not AutoAimEnabled then return end
+    if not AimBotEnabled then return end
     AimTarget = GetClosestPlayer()
     if AimTarget and AimTarget.Character then
         local root = AimTarget.Character.HumanoidRootPart
         Camera.CFrame = CFrame.lookAt(Camera.CFrame.Position, root.Position)
+        if AutoTriggerEnabled and UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then
+            -- Simulate auto-fire (game-specific)
+        end
+        if MagicBulletEnabled then
+            -- Simulate magic bullet (game-specific, e.g., hitscan to target)
+        end
     end
-end
-
-local function ToggleAim()
-    AutoAimEnabled = not AutoAimEnabled
-    UpdateToggle(AimToggle, "Auto Aim", AutoAimEnabled)
 end
 
 local function IsLocked()
@@ -783,7 +869,7 @@ MinimizeButton.MouseButton1Click:Connect(function()
         MinimizeButton.Text = "+"
     else
         ContentFrame.Visible = true
-        MainFrame.Size = UDim2.new(0, 320, 0, 400)
+        MainFrame.Size = UDim2.new(0, 320, 0, 500)
         MinimizeButton.Text = "-"
     end
 end)
@@ -820,14 +906,4 @@ RunService.Heartbeat:Connect(UpdateAutoAim)
 
 Lighting.Brightness = 2
 
-local function AnimateLoading()
-    local tweenInfo = TweenInfo.new(2, Enum.EasingStyle.Linear)
-    local tween = TweenService:Create(LoadingBar, tweenInfo, {Size = UDim2.new(0.2, 0, 0.05, 0)})
-    tween:Play()
-    tween.Completed:Connect(function()
-        LoadingFrame:Destroy()
-        CreateLockGUI()
-    end)
-end
-
-AnimateLoading()
+CreateLockGUI()
